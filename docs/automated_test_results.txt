@@ -1,0 +1,5 @@
+Automated test execution in the assistant's project build environment
+Command: python -m pytest -v
+Result: 17 passed in 2.93s
+
+All 17 automated test cases passed in that environment. This result does not establish that the Streamlit UI has been manually validated in a browser or that a Docker image has been built and launched. Repeat the tests after training the model on the student's computer and retain the local test output as project evidence.

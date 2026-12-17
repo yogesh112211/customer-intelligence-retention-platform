@@ -1,0 +1,14 @@
+feature,importance_mean,importance_std
+Satisfaction_Score,0.04225,0.01674
+Days_Since_Last_Purchase,0.02638,0.01142
+Support_Tickets_90D,0.01963,0.02129
+Payment_Failures_90D,0.01819,0.02226
+App_Logins_30D,0.00709,0.01193
+Avg_Response_Hours,0.00401,0.00682
+Age_Group,0.00096,0.00914
+Discount_Usage_Pct,0.00095,0.00937
+Tenure_Months,0.00025,0.00248
+Transactions_90D,-0.00141,0.00699
+Region,-0.00289,0.0132
+Customer_Segment,-0.00377,0.00793
+Monthly_Spend_INR,-0.00478,0.00511

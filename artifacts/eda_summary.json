@@ -1,0 +1,55 @@
+{
+  "dataset_audit": {
+    "records": 2200,
+    "feature_columns": 15,
+    "first_customer_id": "C00001",
+    "last_customer_id": "C02200",
+    "missing_cells": 0,
+    "duplicate_customer_ids": 0,
+    "churned": 643,
+    "retained": 1557,
+    "churn_rate_pct": 29.23,
+    "retention_rate_pct": 70.77
+  },
+  "kpis": {
+    "total_customers": 2200,
+    "churned_customers": 643,
+    "retained_customers": 1557,
+    "churn_rate_pct": 29.23,
+    "retention_rate_pct": 70.77,
+    "average_tenure_months": 30.89,
+    "average_monthly_spend_inr": 4815.42,
+    "average_satisfaction": 3.04
+  },
+  "churn_by_segment": [
+    {"Customer_Segment": "Growth", "customers": 755, "churned": 227, "retained": 528, "churn_rate_pct": 30.07},
+    {"Customer_Segment": "Premium", "customers": 729, "churned": 216, "retained": 513, "churn_rate_pct": 29.63},
+    {"Customer_Segment": "Value", "customers": 716, "churned": 200, "retained": 516, "churn_rate_pct": 27.93}
+  ],
+  "churn_by_region": [
+    {"Region": "East", "customers": 439, "churned": 142, "retained": 297, "churn_rate_pct": 32.35},
+    {"Region": "West", "customers": 454, "churned": 137, "retained": 317, "churn_rate_pct": 30.18},
+    {"Region": "South", "customers": 477, "churned": 140, "retained": 337, "churn_rate_pct": 29.35},
+    {"Region": "North", "customers": 412, "churned": 112, "retained": 300, "churn_rate_pct": 27.18},
+    {"Region": "Central", "customers": 418, "churned": 112, "retained": 306, "churn_rate_pct": 26.79}
+  ],
+  "churn_by_age_group": [
+    {"Age_Group": "18-24", "customers": 439, "churned": 138, "retained": 301, "churn_rate_pct": 31.44},
+    {"Age_Group": "35-44", "customers": 452, "churned": 134, "retained": 318, "churn_rate_pct": 29.65},
+    {"Age_Group": "25-34", "customers": 411, "churned": 117, "retained": 294, "churn_rate_pct": 28.47},
+    {"Age_Group": "45-54", "customers": 449, "churned": 127, "retained": 322, "churn_rate_pct": 28.29},
+    {"Age_Group": "55+", "customers": 449, "churned": 127, "retained": 322, "churn_rate_pct": 28.29}
+  ],
+  "mean_numeric_by_churn": {
+    "Tenure_Months": {"no": 31.085, "yes": 30.435},
+    "Monthly_Spend_INR": {"no": 4836.706, "yes": 4763.886},
+    "Transactions_90D": {"no": 8.873, "yes": 9.18},
+    "Support_Tickets_90D": {"no": 3.341, "yes": 3.834},
+    "Avg_Response_Hours": {"no": 15.504, "yes": 15.408},
+    "Satisfaction_Score": {"no": 3.123, "yes": 2.823},
+    "App_Logins_30D": {"no": 17.861, "yes": 17.138},
+    "Days_Since_Last_Purchase": {"no": 58.033, "yes": 63.969},
+    "Discount_Usage_Pct": {"no": 40.724, "yes": 38.616},
+    "Payment_Failures_90D": {"no": 1.847, "yes": 2.269}
+  }
+}

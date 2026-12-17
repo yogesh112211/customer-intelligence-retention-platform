@@ -1,0 +1,72 @@
+{
+  "project": "AI-Powered Customer Intelligence and Retention Platform",
+  "dataset_audit": {
+    "records": 2200,
+    "feature_columns": 15,
+    "first_customer_id": "C00001",
+    "last_customer_id": "C02200",
+    "missing_cells": 0,
+    "duplicate_customer_ids": 0,
+    "churned": 643,
+    "retained": 1557,
+    "churn_rate_pct": 29.23,
+    "retention_rate_pct": 70.77
+  },
+  "selected_model": "Logistic Regression",
+  "selection_metric": "Highest mean F1 across 5-fold stratified CV on training data only",
+  "cross_validation": {
+    "folds": 5,
+    "random_seed": 42,
+    "results": {
+      "Logistic Regression": {"f1_mean": 0.4605, "precision_mean": 0.3791, "recall_mean": 0.5875, "roc_auc_mean": 0.6246, "f1_std": 0.0248},
+      "Decision Tree": {"f1_mean": 0.4289, "precision_mean": 0.358, "recall_mean": 0.5371, "roc_auc_mean": 0.6032, "f1_std": 0.0343},
+      "Random Forest": {"f1_mean": 0.2879, "precision_mean": 0.4074, "recall_mean": 0.2256, "roc_auc_mean": 0.6131, "f1_std": 0.047},
+      "Gradient Boosting": {"f1_mean": 0.1065, "precision_mean": 0.4979, "recall_mean": 0.0603, "roc_auc_mean": 0.6216, "f1_std": 0.0386}
+    }
+  },
+  "split": {"test_size": 0.2, "random_seed": 42, "train_records": 1760, "test_records": 440},
+  "held_out_test_metrics": {
+    "accuracy": 0.5568,
+    "precision": 0.335,
+    "recall": 0.5194,
+    "f1": 0.4073,
+    "roc_auc": 0.5579,
+    "brier_score": 0.2471,
+    "confusion_matrix": [[178, 133], [62, 67]],
+    "confusion_matrix_labels": ["Retained (0)", "Churned (1)"]
+  },
+  "majority_class_baseline": {
+    "accuracy": 0.7068,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "brier_score": 0.2072
+  },
+  "permutation_importance_on_test": [
+    {"feature": "Satisfaction_Score", "importance_mean": 0.04225, "importance_std": 0.01674},
+    {"feature": "Days_Since_Last_Purchase", "importance_mean": 0.02638, "importance_std": 0.01142},
+    {"feature": "Support_Tickets_90D", "importance_mean": 0.01963, "importance_std": 0.02129},
+    {"feature": "Payment_Failures_90D", "importance_mean": 0.01819, "importance_std": 0.02226},
+    {"feature": "App_Logins_30D", "importance_mean": 0.00709, "importance_std": 0.01193},
+    {"feature": "Avg_Response_Hours", "importance_mean": 0.00401, "importance_std": 0.00682},
+    {"feature": "Age_Group", "importance_mean": 0.00096, "importance_std": 0.00914},
+    {"feature": "Discount_Usage_Pct", "importance_mean": 0.00095, "importance_std": 0.00937},
+    {"feature": "Tenure_Months", "importance_mean": 0.00025, "importance_std": 0.00248},
+    {"feature": "Transactions_90D", "importance_mean": -0.00141, "importance_std": 0.00699},
+    {"feature": "Region", "importance_mean": -0.00289, "importance_std": 0.0132},
+    {"feature": "Customer_Segment", "importance_mean": -0.00377, "importance_std": 0.00793},
+    {"feature": "Monthly_Spend_INR", "importance_mean": -0.00478, "importance_std": 0.00511}
+  ],
+  "risk_band_method": {
+    "low_below": 0.2923,
+    "medium_below": 0.5845,
+    "description": "Heuristic presentation bands anchored to dataset churn prevalence. They are not calibrated business thresholds."
+  },
+  "probability_caveat": "predict_proba scores are model estimates and have not been independently calibrated; do not interpret them as guaranteed outcomes.",
+  "features": [
+    "Age_Group", "Region", "Customer_Segment", "Tenure_Months", "Monthly_Spend_INR",
+    "Transactions_90D", "Support_Tickets_90D", "Avg_Response_Hours", "Satisfaction_Score",
+    "App_Logins_30D", "Days_Since_Last_Purchase", "Discount_Usage_Pct", "Payment_Failures_90D"
+  ],
+  "positive_class": "Churned=Yes (1)"
+}

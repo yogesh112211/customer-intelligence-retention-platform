@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.streamlit/secrets.toml
+data/raw/*.xlsx
+data/runtime/*.db
+artifacts/*.joblib
+artifacts/metrics.json
+artifacts/eda_summary.json
+artifacts/permutation_importance.csv
+!artifacts/metrics.json
+!artifacts/eda_summary.json
+!artifacts/permutation_importance.csv
