@@ -21,15 +21,6 @@ from src.recommendations import suggest_retention_actions
 
 st.set_page_config(page_title="Customer Intelligence & Retention", page_icon="📊", layout="wide")
 
-st.markdown("""
-<style>
-.block-container {padding-top: 1.4rem; padding-bottom: 2.5rem; max-width: 1500px;}
-[data-testid="stMetric"] {background: rgba(128,128,128,.07); padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(128,128,128,.18);}
-div[data-testid="stSidebar"] {border-right: 1px solid rgba(128,128,128,.18);}
-</style>
-""", unsafe_allow_html=True)
-
-
 @st.cache_data(show_spinner="Loading and validating customer data...")
 def get_data():
     return load_dataset()
@@ -46,7 +37,7 @@ pages = ["Executive Overview", "Customer Analytics", "Churn Analysis", "Customer
          "Customer Explorer", "Churn Prediction", "Prediction History", "Model Performance", "Project Information"]
 with st.sidebar:
     st.title("Customer Intelligence")
-    st.caption("AI-powered retention decision support")
+    st.caption("Customer churn analysis")
     page = st.radio("Navigate", pages, label_visibility="collapsed")
     st.divider()
     st.caption("Academic prototype · anonymised dataset")
