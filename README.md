@@ -1,99 +1,101 @@
-# Customer Intelligence and Retention Platform
+# AI-Powered Customer Intelligence and Retention Platform
 
-BCA Semester 6 major project prototype for customer analytics and churn-risk exploration.
+This is a BCA Semester 6 project. It uses the customer dataset supplied for the project to study churn and show basic customer information in a Streamlit application.
 
-## Overview
+The application also includes a machine-learning model that estimates whether a customer may churn. It is a coursework prototype, not a finished business product.
 
-This project analyses an anonymised customer dataset, explores churn patterns, trains and evaluates classification models, provides a Streamlit interface for customer-level predictions, and records prediction history in SQLite.
+## What the project does
 
-## Features
+- Shows the number of customers, churned customers and retained customers.
+- Compares churn across regions and customer segments.
+- Lets the user filter and view customer records.
+- Accepts customer details and returns a churn prediction.
+- Shows simple retention suggestions based on customer details.
+- Saves prediction history in a local SQLite database.
+- Displays model evaluation results.
 
-- Customer KPI dashboard and exploratory charts
-- Region, segment and age-group churn comparisons
-- Filterable customer explorer
-- Churn prediction using a scikit-learn preprocessing/model pipeline
-- Rule-based retention suggestions (separate from model explanations)
-- SQLite prediction history
-- Model cross-validation and held-out evaluation
-- Docker packaging
+## Dataset
 
-## Dataset setup
+The original Excel workbook is not included in this repository. It is provided through the university LMS.
 
-The university-provided Excel workbooks are not included in this public repository. Place the primary workbook at:
+Copy the workbook to:
 
 `data/raw/Client_Data_Set.xlsx`
 
-The application reads the `Customer Data` worksheet, retains customer rows with IDs matching the `C00001` format, excludes footer/instruction rows, and validates the expected fields.
+The workbook must contain a sheet named `Customer Data`.
 
-The supplied customer table contains 2,200 records and 15 original columns: 643 marked churned and 1,557 retained (29.23% churn). These are descriptive statistics for this supplied dataset, not estimates for a wider population.
+The checked dataset contains 2,200 customer records. Out of these, 643 are marked as churned and 1,557 as retained. The churn rate is 29.23%.
 
-## Windows setup
+## Software used
 
-Python 3.11 is recommended.
+- Python
+- Pandas
+- scikit-learn
+- Streamlit
+- SQLite
+- Docker
+
+## Run on Windows
+
+Python 3.11 is recommended. Open PowerShell in the project folder and run:
 
 ```powershell
 py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-python -m src.train
-pytest -v
-streamlit run app/main.py
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Open the local URL printed by Streamlit, normally http://localhost:8501.
+Put the Excel workbook in the location shown above. Then train the model:
 
-Alternatively, run `run_windows.bat` after placing the workbook in the expected location.
-
-## Docker
-
-```bash
-docker compose up --build
+```powershell
+.\.venv\Scripts\python.exe -m src.train
 ```
 
-Then open http://localhost:8501. The container build trains the model and stores runtime SQLite data in a named volume.
+Run the tests:
 
-## Machine-learning workflow
-
-1. Create a stratified 80/20 train/test split with a fixed random seed.
-2. Compare Logistic Regression, Decision Tree, Random Forest and Gradient Boosting using stratified five-fold cross-validation on the training split only.
-3. Select the model by mean cross-validated F1.
-4. Fit the selected pipeline on the full training split.
-5. Evaluate once on the untouched test split and report accuracy, precision, recall, F1, ROC-AUC, Brier score and confusion matrix.
-6. Compare results with a majority-prior baseline.
-
-## Current model limitations
-
-The checked-in evaluation report describes one reproducible split. The selected model has weak discrimination (held-out ROC-AUC 0.5579 and F1 0.4073). Its raw probability scores are not well calibrated; risk bands are presentation heuristics anchored to the observed churn prevalence. The app presents predictions as decision-support estimates, not guaranteed outcomes. Do not describe this model as highly accurate or production-ready.
-
-For a fresh run, execute `python -m src.train` locally and inspect `artifacts/metrics.json`.
-
-## Project structure
-
-```text
-app/          Streamlit application
-src/          Data loading, analytics, training, prediction and database modules
-tests/        Automated tests
-scripts/      Reproducible analysis script
-docs/         Architecture, analysis, requirements and test documentation
-artifacts/    Metrics and generated model outputs
-data/raw/     Local source workbook (not committed)
+```powershell
+.\.venv\Scripts\python.exe -m pytest -v
 ```
 
-## Testing and evidence
+Start the application:
 
-Run `pytest -v` after training the model. The tests check the dataset audit, KPI calculations, aggregation, input validation, prediction behaviour, retention suggestions and SQLite persistence.
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app/main.py
+```
 
-A passing automated suite does not replace manual UI and Docker checks. Capture screenshots only after running the app locally; do not use mock-ups as evidence of successful execution. See `PROJECT_STATUS.md` for the current verification boundaries.
+Streamlit will show a local address. Open that address in a browser. It is usually http://localhost:8501.
 
-## University workbook
+More detailed steps are in [START_HERE.md](START_HERE.md).
 
-Use the university's official Student Project Workbook as the final submission template. The documents in `docs/` help organise evidence and map work to the workbook activities; they do not replace the official workbook. Complete workbook answers and declarations based on work you have actually performed and verified.
+## Main folders
 
-## AI and external assistance
+- `app/` contains the Streamlit application.
+- `src/` contains the data, analytics, model and prediction code.
+- `tests/` contains automated tests.
+- `docs/` contains project notes and diagrams.
+- `artifacts/` stores model metrics and generated files.
+- `data/raw/` is where the Excel workbook should be placed.
 
-AI tools were used as development aids during parts of this project. The student remains responsible for reviewing, understanding, testing and explaining the code and results. Follow the university's academic-integrity and AI-use policy and make any required disclosure.
+## Model results and limitations
 
-## Licence
+The saved evaluation run selected Logistic Regression. Its results on the held-out test data were:
 
-No licence is granted for redistribution. Obtain permission for any third-party or university-provided materials before redistributing them.
+| Metric | Result |
+|---|---:|
+| Accuracy | 55.68% |
+| Precision | 33.50% |
+| Recall | 51.94% |
+| F1-score | 40.73% |
+| ROC-AUC | 55.79% |
+
+These results are limited. The model is only slightly better than random at ranking churn risk, and its probability scores have not been calibrated. The majority-class baseline has higher accuracy because most customers in the dataset did not churn, but it does not identify churned customers.
+
+The risk labels shown in the application are simple display bands. They are not validated business thresholds. The model should not be used to make real customer decisions.
+
+## Project status
+
+The code and automated tests were checked in the project build environment. Running the application in a local browser, checking Docker and taking screenshots still need to be done on the student's computer. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+## AI assistance
+
+AI tools assisted with parts of the project code and documentation. The code and results need to be reviewed and understood by the student. Any disclosure required by the university's academic-integrity rules should be followed.
