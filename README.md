@@ -2,7 +2,7 @@
 
 This is my BCA 6th semester project. The idea is to check customer data and see which customers might stop using the service (churn).
 
-I used Python, pandas, scikit-learn and Streamlit. I also used SQLite to save prediction history. I took help from ChatGPT and Claude for some parts of the code and to understand errors while building it.
+I used Python, pandas, scikit-learn and Streamlit. I also used SQLite to save prediction history. I took help from ChatGPT and Claude for some parts of the code and to understand errors while using my conception and idea to build it.
 
 ## data
 
