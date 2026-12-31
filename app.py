@@ -6,7 +6,7 @@ import streamlit as st
 from helpers import (CAT_COLS, NUM_COLS, check_input, get_history, load_data,
                      save_prediction, suggestions)
 
-st.title("Customer Churn Project")
+st.title("Churn Prediction App")
 df = load_data()
 df["churn_flag"] = (df["Churned"] == "yes").astype(int)
 
